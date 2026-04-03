@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Algo Assistant",
+  "version": "1.0",
+  "description": "Analyzes Time/Space complexity on LeetCode and NeetCode",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": [
+    "*://*.leetcode.com/*",
+    "*://leetcode.com/*",
+    "*://*.neetcode.io/*",
+    "*://neetcode.io/*",
+    "http://localhost:3000/*"
+  ],
+  "action": {
+    "default_popup": "index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://leetcode.com/*", "*://*.leetcode.com/*", "*://neetcode.io/*", "*://*.neetcode.io/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
